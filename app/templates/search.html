@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <h1 class="logo">Genoma – Search</h1>
+        <p class="subtitle">Explore genes, diseases, drugs and external clinical trials</p>
+    </header>
+
+    <main class="card">
+        <form class="search-form" method="get" action="/search">
+            <div class="field">
+                <label for="q">Search term</label>
+                <input type="text" id="q" name="q" value="{{ q }}" required>
+            </div>
+
+            <div class="field">
+                <label for="search_type">Type</label>
+                <select id="search_type" name="search_type">
+                    <option value="gene" {% if search_type == "gene" %}selected{% endif %}>Gene</option>
+                    <option value="disease" {% if search_type == "disease" %}selected{% endif %}>Disease</option>
+                    <option value="drug" {% if search_type == "drug" %}selected{% endif %}>Drug</option>
+                </select>
+            </div>
+
+            <button class="btn primary" type="submit">Search</button>
+
+            {% if q %}
+                <a class="btn secondary"
+                   href="/search/pdf?q={{ q | urlencode }}&search_type={{ search_type }}">
+                    Download PDF report
+                </a>
+            {% endif %}
+        </form>
+
+        <hr>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        {% if q %}
+            <section class="results-section">
+                <h2>Results for "{{ q }}" ({{ search_type }})</h2>
+
+                {% if results %}
+                    <ul class="result-list">
+                        {% for item in results %}
+                            <li class="result-item">
+                                <strong>{{ item.name or item.title }}</strong>
+                                {% if item.full_name %}
+                                    <span class="muted"> – {{ item.full_name }}</span>
+                                {% endif %}
+                                {% if item.description %}
+                                    <div class="description">{{ item.description }}</div>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="muted">No results found.</p>
+                {% endif %}
+            </section>
+
+            {% if external_trials %}
+                <section class="results-section">
+                    <h3>External clinical trials</h3>
+                    <ul class="result-list">
+                        {% for trial in external_trials %}
+                            <li class="result-item">
+                                <strong>{{ trial.title }}</strong><br>
+                                {% if trial.identifier %}ID: {{ trial.identifier }}<br>{% endif %}
+                                Condition: {{ trial.condition }}<br>
+                                Status: {{ trial.status }} | Phase: {{ trial.phase }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            {% endif %}
+        {% else %}
+            <p class="muted">Enter a query and click Search.</p>
+        {% endif %}
+
+        <p><a class="link" href="/">Back to home</a></p>
+    </main>
+</div>
+</body>
+</html>

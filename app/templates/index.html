@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
+</head>
+<body>
+<div class="page">
+    <header class="header">
+        <h1 class="logo">Genoma</h1>
+        <p class="subtitle">Rare Disease Knowledge Explorer</p>
+    </header>
+
+    <main class="card" style="text-align: center; padding: 2rem;">
+        <h2>Welcome to Genoma</h2>
+        <p class="muted">
+            Search genes, diseases, drugs, and view clinical trials from trusted external sources.
+        </p>
+
+        <a href="/search" class="btn primary" style="margin-top: 1.2rem;">
+            Go to Search
+        </a>
+    </main>
+</div>
+</body>
+</html>

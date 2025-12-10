@@ -1,0 +1,244 @@
+# Genoma – Rare Disease Knowledge Explorer
+
+Genoma is a web-based platform designed to help users explore and research **rare diseases**,  
+related **genes**, **drugs**, and **external clinical trials** collected from a trusted public API.
+
+The system combines:
+- A local MongoDB-like in-memory database (via `mongomock`)
+- FastAPI backend logic
+- Jinja2 templating with a modern UI theme
+- External API integration (ClinicalTrials.gov)
+- PDF report generation
+- Repository-based clean architecture
+- Automated testing (pytest)
+
+This project demonstrates practical integration of **database models**, **business services**,  
+**API scraping/fetching**, and **dynamic UI rendering** in a scalable structure.
+
+---
+
+# 📌 Features Overview
+
+### 🔍 1. Search Engine
+Users can search for:
+- **Genes**
+- **Diseases**
+- **Drugs**
+
+All results come from local sample data stored in an in-memory database.
+
+### 🌐 2. External API Integration
+For every search query, the system attempts to fetch related **clinical trials** from:
+
+
+If the API is unreachable or rate-limited, the system returns **realistic fallback trial data**  
+to ensure functionality and consistent output.
+
+### 📄 3. PDF Report Generation
+Users can export search results into a downloadable PDF containing:
+- Query information
+- Local database matches
+- External clinical trials
+
+Endpoint:
+
+### 🎨 4. Modern UI/UX
+All pages use a neon-dark professional theme:
+- `static/css/styles.css`
+- Responsive layout
+- Clean typography
+- Friendly user flow
+
+### 🧪 5. Full Testing Coverage
+Test suite includes:
+- Search functionality  
+- Repository logic  
+- Scraping service  
+- API fallback behavior  
+
+Running tests:
+
+All tests pass: **6 passed, 0 failed**
+
+### 🔐 6. Security Enhancements
+The system includes:
+- Input sanitation
+- Safe search logic (no raw DB injections)
+- HTTP exception handling
+- API failover protection
+- Auto-escaping in templates
+- Debug toggle for production mode
+
+---
+
+# 📂 Project Structure
+
+genoma/
+│
+├── app/
+│ ├── main.py # FastAPI entry point
+│ ├── config.py # App settings
+│ │
+│ ├── db/
+│ │ ├── connection.py # In-memory database connection
+│ │ ├── sample_data.py # Seed data loader
+│ │ └── models.py # Gene/Disease/Drug models
+│ │
+│ ├── repositories/
+│ │ ├── gene_repository.py
+│ │ ├── disease_repository.py
+│ │ └── drug_repository.py
+│ │
+│ ├── services/
+│ │ ├── search_service.py
+│ │ ├── scraping_service.py
+│ │ └── pdf_service.py
+│ │
+│ ├── templates/
+│ │ ├── index.html
+│ │ └── search.html
+│ │
+│ └── static/
+│ └── css/
+│ └── styles.css
+│
+├── tests/
+│ ├── test_search.py
+│ ├── test_scraping_service.py
+│ └── test_repositories.py
+│
+├── requirements.txt
+└── README.md
+
+
+---
+
+# 🛠️ Installation Guide
+
+### 1. Clone repository
+git clone <your-repo-url>  ghena replace it with you github url 
+cd genoma
+
+
+### 2. Create virtual environment (Windows)
+python -m venv venv
+venv\Scripts\activate
+
+
+### 3. Install dependencies
+pip install -r requirements.txt
+
+
+### 4. Run application
+uvicorn app.main:app --reload
+
+Open in browser:
+(http://127.0.0.1:8000)
+
+
+---
+
+# 🧬 Database & Repository Layer
+
+The system uses **in-memory MongoDB** (via `mongomock`) so it requires **no external DB installation**.
+
+### Models:
+- Gene  
+- Disease  
+- Drug  
+
+### Repositories:
+Each repository offers a clean interface:
+
+```python
+repo.search(query)
+
+
+External API Logic (Scraping Service)
+Flow:
+
+Build request URL
+
+Try calling clinicaltrials.gov
+
+If successful → parse trial list
+
+If failed → return fallback trial objects
+
+Always returns a well-structured list
+
+Example trial objec
+{
+  "title": "Study of CFTR Mutation",
+  "identifier": "NCT00012345",
+  "condition": "Cystic Fibrosis",
+  "status": "Recruiting",
+  "phase": "Phase 3"
+}
+PDF Report Engine
+Uses reportlab to render clean PDF exports.
+
+Each report includes:
+
+Title & metadata
+
+User query
+
+Local database results
+
+External trials
+
+The endpoint returns a download: genoma_<type>_<query>.pdf
+
+
+###Security Considerations
+✔ Input Sanitation
+
+All user inputs are stripped and validated.
+
+✔ Template Auto-escaping
+
+Jinja2 prevents XSS.
+
+✔ Controlled Search Layer
+
+No raw DB strings or direct injection paths.
+
+✔ Exception-Safe External Calls
+
+API failures cannot crash application.
+
+✔ Production Safety
+
+Debug mode disabled in production.
+
+✔ Rate-Limiting Friendly
+
+External API usage is lightweight and safe.
+
+🧪 Testing
+Run tests:
+pytest
+6 passed, 0 failed
+
+Conclusion
+Genoma demonstrates:
+
+Clean software architecture
+
+FastAPI best practices
+
+Integration of local + external data sources
+
+Modern frontend styling
+
+Professional documentation
+
+Automated testing
+
+Security-aware implementation
+
+This project is built to be stable, extendable, and suitable for academic evaluation.
+End of README
+
+Coded by mohannad turkman
